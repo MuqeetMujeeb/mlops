@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Environments
+.venv/
+venv/
+
+# Data artifacts (we regenerate from code, so we don't commit them)
+data/raw/*.csv
+data/processed/*.csv
+
+# Reports / generated plots
+reports/figures/*.png
+
+# MLflow tracking store (local)
+mlruns/
+mlartifacts/
+
+# OS
+.DS_Store
+Thumbs.db

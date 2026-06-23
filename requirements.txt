@@ -1,0 +1,19 @@
+# Core data stack
+numpy
+pandas
+scipy
+
+# Visualization (for EDA)
+matplotlib
+seaborn
+
+# Machine learning
+scikit-learn
+xgboost
+
+# Experiment tracking & deployment
+mlflow
+
+# Utilities
+joblib
+pyyaml
