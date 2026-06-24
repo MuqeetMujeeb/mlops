@@ -53,9 +53,22 @@ Run the stages **in order** — each one reads the previous stage's output.
 | 6. Train regression | `conda run -n engine-ml python src/train_regression.py` | `data/processed/features.csv` | 11 MLflow runs (exp: engine_wear_regression) |
 | 7. Train classification | `conda run -n engine-ml python src/train_classification.py` | `data/processed/features.csv` | 11 MLflow runs (exp: maintenance_due_classification) |
 | 8. Clustering | `conda run -n engine-ml python src/train_clustering.py` | `data/processed/features.csv` | MLflow runs (exp: vehicle_clustering) + PCA plot |
-| 9. MLflow UI | `conda run -n engine-ml mlflow ui` | `mlruns/` | dashboard at http://localhost:5000 |
+| 9a. Register champion | `conda run -n engine-ml python src/register_model.py` | best MLflow run | registry: `engine_wear_predictor@champion` |
+| 9b. Serve model (API) | `MLFLOW_TRACKING_URI=sqlite:///mlflow.db conda run -n engine-ml mlflow models serve -m "models:/engine_wear_predictor@champion" -p 5001 --env-manager local` | registry | REST API at http://localhost:5001 |
+| 9c. Query the API | `conda run -n engine-ml python src/predict_request.py` | running API | predictions JSON |
+| 9d. Web UI (form) | `conda run -n engine-ml streamlit run src/app.py` | both champions | UI at http://localhost:8501 |
+| UI. MLflow dashboard | `conda run -n engine-ml mlflow ui --backend-store-uri sqlite:///mlflow.db -p 5000` | `mlflow.db` | dashboard at http://localhost:5000 |
 
-*(coming)* = stage not built yet; this README is updated as we go.
+> **Note:** always launch the MLflow UI with `--backend-store-uri sqlite:///mlflow.db`
+> so it reads the SAME store the training scripts write to (set in `src/config.py`).
+
+### Known limitation / next improvement
+
+The deployed Pipeline bundles imputation/scaling/encoding + model, but **feature
+engineering (`features.py`) runs upstream**, so the served API currently requires
+the engineered columns in the request. The production-grade fix is to wrap the
+Stage-4 feature engineering in a custom transformer placed at the *front* of the
+sklearn Pipeline, so the endpoint can accept truly raw vehicle data.
 
 ### Quick start (run everything built so far)
 
