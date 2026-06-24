@@ -114,8 +114,10 @@ def main():
     from sklearn.model_selection import train_test_split
     Xl_tr, Xl_te, yl_tr, yl_te = train_test_split(
         Xl, yl, test_size=C.TEST_SIZE, random_state=C.RANDOM_STATE, stratify=yl)
-    m = train_one("LEAKAGE_DEMO_LogReg", LogisticRegression(max_iter=2000,
-                  random_state=C.RANDOM_STATE),
+    # Use Gradient Boosting: a tree model CAN split exactly at wear==55 and
+    # reconstruct the target, so the leakage becomes glaringly obvious.
+    m = train_one("LEAKAGE_DEMO_GBM",
+                  GradientBoostingClassifier(random_state=C.RANDOM_STATE),
                   Xl_tr, yl_tr, Xl_te, yl_te, leak_numeric, categorical,
                   extra_tags={"WARNING": "contains target leakage"})
     print(f"  LEAKAGE_DEMO       acc={m['accuracy']:.3f}  f1={m['f1']:.3f}  "
