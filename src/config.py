@@ -26,6 +26,13 @@ So:
 # ---- Paths ----
 FEATURES_PATH = "data/processed/features.csv"
 
+# ---- MLflow ----
+# Pin the tracking store IN CODE so the project is self-contained and doesn't
+# silently depend on an ambient MLFLOW_TRACKING_URI env var. Run metadata goes
+# to this SQLite db; model artifacts go under ./mlruns. Always launch the UI
+# against the SAME backend:  mlflow ui --backend-store-uri sqlite:///mlflow.db
+MLFLOW_TRACKING_URI = "sqlite:///mlflow.db"
+
 # ---- Reproducibility ----
 RANDOM_STATE = 42
 TEST_SIZE = 0.2
