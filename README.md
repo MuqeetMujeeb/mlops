@@ -50,9 +50,9 @@ Run the stages **in order** — each one reads the previous stage's output.
 | 3. Clean | `conda run -n engine-ml python src/clean.py` | `data/raw/...` | `data/processed/clean.csv` |
 | 4. Feature engineering | `conda run -n engine-ml python src/features.py` | `data/processed/clean.csv` | `data/processed/features.csv` |
 | 5. Feature selection | `conda run -n engine-ml python src/feature_selection.py` | `data/processed/features.csv` | console report |
-| 6. Train regression | `conda run -n engine-ml python src/train_regression.py` | `data/processed/...` | MLflow runs *(coming)* |
-| 7. Train classification | `conda run -n engine-ml python src/train_classification.py` | `data/processed/...` | MLflow runs *(coming)* |
-| 8. Clustering | `conda run -n engine-ml python src/train_clustering.py` | `data/processed/...` | MLflow runs *(coming)* |
+| 6. Train regression | `conda run -n engine-ml python src/train_regression.py` | `data/processed/features.csv` | 11 MLflow runs (exp: engine_wear_regression) |
+| 7. Train classification | `conda run -n engine-ml python src/train_classification.py` | `data/processed/features.csv` | 11 MLflow runs (exp: maintenance_due_classification) |
+| 8. Clustering | `conda run -n engine-ml python src/train_clustering.py` | `data/processed/features.csv` | MLflow runs (exp: vehicle_clustering) + PCA plot |
 | 9. MLflow UI | `conda run -n engine-ml mlflow ui` | `mlruns/` | dashboard at http://localhost:5000 |
 
 *(coming)* = stage not built yet; this README is updated as we go.
