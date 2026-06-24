@@ -49,7 +49,7 @@ Run the stages **in order** — each one reads the previous stage's output.
 | 2. EDA | `conda run -n engine-ml python src/eda.py` | `data/raw/...` | console profile + `reports/figures/*.png` |
 | 3. Clean | `conda run -n engine-ml python src/clean.py` | `data/raw/...` | `data/processed/clean.csv` |
 | 4. Feature engineering | `conda run -n engine-ml python src/features.py` | `data/processed/clean.csv` | `data/processed/features.csv` |
-| 5. Feature selection | `conda run -n engine-ml python src/feature_selection.py` | `data/processed/features.csv` | console report *(coming)* |
+| 5. Feature selection | `conda run -n engine-ml python src/feature_selection.py` | `data/processed/features.csv` | console report |
 | 6. Train regression | `conda run -n engine-ml python src/train_regression.py` | `data/processed/...` | MLflow runs *(coming)* |
 | 7. Train classification | `conda run -n engine-ml python src/train_classification.py` | `data/processed/...` | MLflow runs *(coming)* |
 | 8. Clustering | `conda run -n engine-ml python src/train_clustering.py` | `data/processed/...` | MLflow runs *(coming)* |
